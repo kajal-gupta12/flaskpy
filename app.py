@@ -3,7 +3,7 @@ import sqlite3
 
 app = Flask(__name__)
 
-# Initialize Database
+
 def init_db():
     conn = sqlite3.connect('database.db')
     conn.execute("""
@@ -15,12 +15,12 @@ def init_db():
     """)
     conn.close()
 
-# Reset IDs so they start from 1
+
 def reset_ids():
     conn = sqlite3.connect('database.db')
     cur = conn.cursor()
 
-    # Create a temporary table
+ 
     cur.execute("""
     CREATE TABLE IF NOT EXISTS temp_students (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -29,10 +29,10 @@ def reset_ids():
     )
     """)
 
-    # Copy data ordered by old IDs into temporary table
+   
     cur.execute("INSERT INTO temp_students (name, email) SELECT name, email FROM students ORDER BY id ASC")
 
-    # Drop old table and rename temporary table
+   
     cur.execute("DROP TABLE students")
     cur.execute("ALTER TABLE temp_students RENAME TO students")
 
@@ -40,8 +40,7 @@ def reset_ids():
     conn.close()
 
 init_db()
-
-# Home — View Students
+
 @app.route('/')
 def index():
     conn = sqlite3.connect('database.db')
@@ -51,8 +50,7 @@ def index():
     rows = cur.fetchall()
     conn.close()
     return render_template("index.html", rows=rows)
-
-# Add Student
+
 @app.route('/add', methods=['GET', 'POST'])
 def add_student():
     if request.method == 'POST':
